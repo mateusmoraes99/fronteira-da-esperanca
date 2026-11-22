@@ -5,7 +5,7 @@
  *
  * Como funciona
  * -------------
- * 1. O código do jogo (src/jogo.js) é lido e analisado com o parser `acorn`,
+ * 1. O código do jogo em português (build/jogo.pt.js, montado a partir de src/jogo/) é lido e analisado com o parser `acorn`,
  *    que devolve a árvore sintática com a posição de cada texto.
  * 2. São localizados os textos exibidos ao jogador: strings comuns e
  *    template literals (`...${x}...`) que contêm palavras. Nomes de classes CSS,

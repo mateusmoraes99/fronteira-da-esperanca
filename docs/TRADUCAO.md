@@ -12,7 +12,7 @@ Ficam em português, com explicação em espanhol, os nomes de leis e órgãos b
 
 ## Como funciona
 
-A tradução **não é uma cópia mantida à mão**. A cada build, o script [`i18n/traduzir.js`](../i18n/traduzir.js) gera o código em espanhol a partir de `src/jogo.js`:
+A tradução **não é uma cópia mantida à mão**. A cada build, o script [`i18n/traduzir.js`](../i18n/traduzir.js) gera o código em espanhol a partir do código em português (os arquivos de `src/jogo/` juntados em `build/jogo.pt.js`):
 
 1. O código é analisado com o parser [acorn](https://github.com/acornjs/acorn), que localiza cada string e *template literal*.
 2. Só entram os textos exibidos ao jogador; nomes de classes CSS, medidas e código são ignorados.
@@ -33,7 +33,7 @@ Assim as regras são sempre idênticas nos dois idiomas: só mudam os textos.
 
 ## Como traduzir um texto novo
 
-1. Escreva o texto em português em `src/jogo.js` normalmente.
+1. Escreva o texto em português no arquivo correspondente de `src/jogo/` normalmente.
 2. Acrescente a tradução ao dicionário certo, usando o texto em português **exatamente igual** como chave:
 
    ```json

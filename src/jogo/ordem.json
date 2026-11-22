@@ -1,0 +1,20 @@
+[
+  "00_apresentacao.js",
+  "visual/01_avatar_simples.js",
+  "dados/02_casos_melhorias_eventos.js",
+  "nucleo/03_estado.js",
+  "interface/04_render.js",
+  "nucleo/05_decisao.js",
+  "salvamento/06_salvamento.js",
+  "salvamento/07_recordes.js",
+  "interface/08_opcoes.js",
+  "interface/09_menu.js",
+  "nucleo/10_controlador_v12.js",
+  "nucleo/11_controlador_v14.js",
+  "nucleo/12_caderno_v16.js",
+  "historia/13_motor_de_cenas.js",
+  "historia/14_roteiro.js",
+  "interface/15_balcao_v17.js",
+  "visual/16_retratos_v18_v19.js",
+  "interface/17_guia_v20.js"
+]

@@ -16,12 +16,14 @@ O Fronteira da Esperança é uma aplicação web estática: HTML5, CSS3 e JavaSc
 
 ```mermaid
 flowchart LR
-  A[src/jogo.js<br>código em português] --> T[i18n/traduzir.js]
+  J[src/jogo/*<br>18 arquivos] --> P[build/jogo.pt.js<br>código em português]
+  P --> T[i18n/traduzir.js]
   D[i18n/es/*.json<br>dicionários] --> T
   T --> E[build/jogo.es.js<br>código em espanhol]
-  A --> B[tools/build.js]
+  P --> B[tools/build.js]
   E --> B
-  H[src/index.template.html<br>HTML + CSS] --> B
+  H[src/index.template.html<br>HTML] --> B
+  C[src/estilos/estilos.css<br>CSS] --> B
   I[src/assets/<br>imagens] --> B
   B --> O[index.html<br>jogo completo]
   B --> Z[build/...itchio.zip]
@@ -35,9 +37,23 @@ Dentro do `index.html`, os dois roteiros ficam guardados como `<script type="tex
 
 Trocar de idioma no menu grava a escolha e recarrega a página.
 
-## Organização de `src/jogo.js`
+## Organização de `src/jogo/`
 
-O jogo cresceu em versões (v12 a v21). Em vez de reescrever funções, cada versão **estende** a anterior:
+O código do jogo fica separado por assunto em pastas. Na hora do build, o `tools/build.js` junta os arquivos **na ordem de `src/jogo/ordem.json`** em um único roteiro. O número no início de cada arquivo mostra essa ordem:
+
+| Pasta | Arquivos |
+|---|---|
+| (raiz) | `00_apresentacao.js`: comentário de apresentação do código |
+| `visual/` | `01_avatar_simples.js`, `16_retratos_v18_v19.js` |
+| `dados/` | `02_casos_melhorias_eventos.js` |
+| `nucleo/` | `03_estado.js`, `05_decisao.js`, `10_controlador_v12.js`, `11_controlador_v14.js`, `12_caderno_v16.js` |
+| `interface/` | `04_render.js`, `08_opcoes.js`, `09_menu.js`, `15_balcao_v17.js`, `17_guia_v20.js` |
+| `salvamento/` | `06_salvamento.js`, `07_recordes.js` |
+| `historia/` | `13_motor_de_cenas.js`, `14_roteiro.js` |
+
+A ordem importa porque
+
+o jogo cresceu em versões (v12 a v21) e, em vez de reescrever funções, cada versão **estende** a anterior:
 
 ```js
 var _decidirBase = decidir;          // guarda a versão anterior
@@ -47,7 +63,7 @@ decidir = function (acao, forcar) {  // redefine
 };
 ```
 
-Por isso algumas funções aparecem mais de uma vez no arquivo; vale a última definição, que chama as anteriores. Os blocos, na ordem em que aparecem:
+Por isso algumas funções aparecem mais de uma vez no código; vale a última definição, que chama as anteriores. Os blocos, na ordem em que aparecem:
 
 | Bloco | Conteúdo principal |
 |---|---|

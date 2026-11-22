@@ -1,6 +1,6 @@
 # Regras do jogo
 
-Este documento descreve as regras implementadas em [`src/jogo.js`](../src/jogo.js): recursos, custos, pontos, conduta e nota final.
+Este documento descreve as regras implementadas nos arquivos de [`src/jogo/`](../src/jogo/), principalmente `nucleo/` e `dados/`: recursos, custos, pontos, conduta e nota final.
 
 ## Recursos do abrigo
 

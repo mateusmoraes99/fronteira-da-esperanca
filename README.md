@@ -80,11 +80,20 @@ O progresso e os recordes ficam salvos no próprio navegador (LocalStorage), sep
 fronteira-da-esperanca/
 ├── index.html               ← jogo pronto (gerado pelo build; é o que o GitHub Pages publica)
 ├── src/
-│   ├── jogo.js              ← código-fonte do jogo, comentado (único código do jogo)
-│   ├── index.template.html  ← HTML e CSS da página, com marcadores para o build
+│   ├── jogo/                ← código-fonte do jogo, comentado, separado por assunto
+│   │   ├── ordem.json       ← ordem em que o build junta os arquivos
+│   │   ├── 00_apresentacao.js
+│   │   ├── dados/           ← casos, melhorias e eventos de crise
+│   │   ├── nucleo/          ← estado da partida, decisões, controlador e Caderno
+│   │   ├── interface/       ← telas, menu, opções, balcão de atendimento e guia
+│   │   ├── historia/        ← motor de cenas e roteiro dos 10 dias
+│   │   ├── visual/          ← retratos em SVG gerados por código
+│   │   └── salvamento/      ← partida salva e recordes (LocalStorage)
+│   ├── estilos/estilos.css  ← aparência da página (CSS)
+│   ├── index.template.html  ← estrutura HTML da página, com marcadores para o build
 │   └── assets/              ← logotipo e imagem do abrigo
 ├── i18n/
-│   ├── traduzir.js          ← gera a versão em espanhol a partir de src/jogo.js
+│   ├── traduzir.js          ← gera a versão em espanhol a partir do código em português
 │   └── es/                  ← dicionários português → espanhol
 ├── tools/
 │   └── build.js             ← monta o index.html e o pacote do itch.io
@@ -105,7 +114,7 @@ npm run build        # gera index.html e build/fronteira-da-esperanca-itchio.zip
 
 O fluxo de trabalho é:
 
-1. Editar o jogo em `src/jogo.js` (lógica e textos em português) ou em `src/index.template.html` (layout e estilos).
+1. Editar o jogo nos arquivos de `src/jogo/` (lógica e textos em português), em `src/estilos/estilos.css` (aparência) ou em `src/index.template.html` (estrutura da página). Um arquivo novo precisa ser acrescentado em `src/jogo/ordem.json`.
 2. Se algum texto novo aparecer na tela, acrescentar a tradução em `i18n/es/` (veja [docs/TRADUCAO.md](docs/TRADUCAO.md)).
 3. Rodar `npm run build` e abrir o `index.html` para conferir.
 4. Rodar os testes (`npm test`).

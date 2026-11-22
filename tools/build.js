@@ -6,14 +6,18 @@
  *
  * Etapas
  * ------
- * 1. Gera o roteiro em espanhol (build/jogo.es.js) a partir de src/jogo.js,
- *    usando i18n/traduzir.js.
- * 2. Lê o modelo src/index.template.html e preenche os marcadores:
- *      {{JOGO_PT}}       → código do jogo em português (src/jogo.js)
+ * 1. Junta os arquivos de src/jogo/ na ordem de src/jogo/ordem.json em um só
+ *    roteiro (build/jogo.pt.js). A ordem importa: versões mais novas do jogo
+ *    redefinem funções das anteriores.
+ * 2. Gera o roteiro em espanhol (build/jogo.es.js) a partir do roteiro em
+ *    português, usando i18n/traduzir.js.
+ * 3. Lê o modelo src/index.template.html e preenche os marcadores:
+ *      {{ESTILOS}}       → folha de estilos (src/estilos/estilos.css)
+ *      {{JOGO_PT}}       → código do jogo em português (build/jogo.pt.js)
  *      {{JOGO_ES}}       → código do jogo em espanhol  (build/jogo.es.js)
  *      {{INTERFACE_ES}}  → dicionário dos textos fixos da página (i18n/es/interface.json)
  *      {{asset:arquivo}} → imagem de src/assets/ embutida em base64
- * 3. Grava index.html na raiz do repositório e build/fronteira-da-esperanca-itchio.zip.
+ * 4. Grava index.html na raiz do repositório e build/fronteira-da-esperanca-itchio.zip.
  *
  * Os dois roteiros ficam no HTML como <script type="text/plain">, ou seja,
  * não são executados automaticamente. O carregador no fim da página lê o idioma
@@ -28,13 +32,20 @@ const SRC = path.join(RAIZ, 'src');
 const BUILD = path.join(RAIZ, 'build');
 fs.mkdirSync(BUILD, { recursive: true });
 
-/* 1. Tradução para o espanhol */
-const jogoPt = path.join(SRC, 'jogo.js');
+const ler = f => fs.readFileSync(f, 'utf8');
+
+/* 1. Junção dos arquivos do jogo, na ordem definida em src/jogo/ordem.json */
+const DIR_JOGO = path.join(SRC, 'jogo');
+const ordem = JSON.parse(ler(path.join(DIR_JOGO, 'ordem.json')));
+const jogoPt = path.join(BUILD, 'jogo.pt.js');
+fs.writeFileSync(jogoPt, ordem.map(f => ler(path.join(DIR_JOGO, f))).join(''));
+console.log(`Roteiro em português montado com ${ordem.length} arquivos.`);
+
+/* 2. Tradução para o espanhol */
 const jogoEs = path.join(BUILD, 'jogo.es.js');
 execFileSync(process.execPath, [path.join(RAIZ, 'i18n', 'traduzir.js'), jogoPt, jogoEs], { stdio: 'inherit' });
 
-/* 2. Preenchimento do modelo */
-const ler = f => fs.readFileSync(f, 'utf8');
+/* 3. Preenchimento do modelo */
 const pt = ler(jogoPt);
 const es = ler(jogoEs);
 // Um roteiro que contivesse "</script" fecharia a tag antes da hora.
@@ -47,6 +58,7 @@ const mime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
 let html = ler(path.join(SRC, 'index.template.html'));
 // As substituições usam função para que caracteres como "$&" no código não sejam interpretados.
 html = html
+  .replace('{{ESTILOS}}', () => ler(path.join(SRC, 'estilos', 'estilos.css')))
   .replace('{{JOGO_PT}}', () => pt)
   .replace('{{JOGO_ES}}', () => es)
   .replace('{{INTERFACE_ES}}', () => interfaceEs)
@@ -58,7 +70,7 @@ html = html
 const restante = html.match(/\{\{[A-Z_]+\}\}|\{\{asset:[^}]+\}\}/);
 if (restante) throw new Error('Marcador não preenchido: ' + restante[0]);
 
-/* 3. Saída */
+/* 4. Saída */
 const destino = path.join(RAIZ, 'index.html');
 fs.writeFileSync(destino, html);
 console.log(`index.html gerado (${(Buffer.byteLength(html) / 1024).toFixed(0)} KB).`);
