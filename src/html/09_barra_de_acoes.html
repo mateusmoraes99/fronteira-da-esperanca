@@ -1,0 +1,36 @@
+<!-- BARRA DE AÇÕES -->
+<div id="acoes" style="display:none;">
+  <div class="act-row">
+    <button class="btn btn-help" id="btn-ajudar" disabled onclick="decidirAjudar()">
+      <span class="btn-tip" id="btn-ajudar-tooltip">Vai acolher ou dar assistência<br>conforme os recursos disponíveis.</span>
+      <span class="btn-kbd">1</span>
+      <span id="btn-ajudar-icon">🤝</span> Ajudar
+      <br><small id="btn-ajudar-sub" style="font-weight:400;font-size:10px;">Calcular melhor apoio</small>
+    </button>
+    <button class="btn btn-enc" id="btn-encaminhar" disabled onclick="decidir('encaminhar')">
+      <span class="btn-tip">Sem custo direto.<br>⚠️ Críticos se perdem!</span>
+      <span class="btn-kbd">2</span>
+      ➡️ Encaminhar<br><small style="font-weight:400;font-size:10px;">Outro serviço</small>
+    </button>
+    <button class="btn btn-tool" id="btn-conferir" disabled onclick="decidir('verificar')">
+      <span class="btn-tip">Revela documento, qualificação<br>e sinais de risco. Custa pouca equipe.</span>
+      <span class="btn-kbd">3</span>
+      📄 Conferir<br><small id="btn-conferir-sub">Situação real</small>
+    </button>
+    <button class="btn btn-tool btn-trab" id="btn-trabalho" disabled onclick="decidir('emprego')">
+      <span class="btn-tip">Encaminha ao trabalho. Rende mais com<br>qualificação e documentos em dia.</span>
+      <span class="btn-kbd">4</span>
+      💼 Trabalho<br><small id="btn-trabalho-sub">Qualificação</small>
+    </button>
+    <button class="btn btn-tool btn-den" id="btn-denunciar" disabled onclick="decidir('denunciar')">
+      <span class="btn-tip">Aciona PF / Conselho Tutelar / Disque 100.<br>⚠️ Denúncia sem base é penalizada.</span>
+      <span class="btn-kbd">5</span>
+      🚨 Denunciar<br><small id="btn-denunciar-sub">Proteger vítima</small>
+    </button>
+  </div>
+  <button id="btn-acolher" style="display:none" onclick="decidir('acolher')"></button>
+  <button id="btn-estabilizar" style="display:none" onclick="decidir('estabilizar')"></button>
+  <button class="btn btn-next" id="btn-next" disabled onclick="proximoDia()">Próximo Dia → <span style="font-size:10px;opacity:.4;font-weight:400;">[Space]</span></button>
+  <div class="act-hint" id="act-hint">Selecione um imigrante para começar</div>
+</div>
+

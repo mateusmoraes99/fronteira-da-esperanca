@@ -22,8 +22,8 @@ flowchart LR
   T --> E[build/jogo.es.js<br>código em espanhol]
   P --> B[tools/build.js]
   E --> B
-  H[src/index.template.html<br>HTML] --> B
-  C[src/estilos/estilos.css<br>CSS] --> B
+  H[src/html/*<br>19 partes da página] --> B
+  C[src/estilos/*<br>17 folhas de estilo] --> B
   I[src/assets/<br>imagens] --> B
   B --> O[index.html<br>jogo completo]
   B --> Z[build/...itchio.zip]
@@ -36,6 +36,24 @@ Dentro do `index.html`, os dois roteiros ficam guardados como `<script type="tex
 3. executa apenas o roteiro do idioma escolhido.
 
 Trocar de idioma no menu grava a escolha e recarrega a página.
+
+## Organização de `src/html/` e `src/estilos/`
+
+A página também é montada a partir de partes. Cada arquivo de `src/html/` guarda o HTML de uma tela ou janela do jogo, e cada arquivo de `src/estilos/` guarda o CSS correspondente. O build junta as partes na ordem do `ordem.json` de cada pasta: o resultado é o mesmo `index.html` de antes, em um único arquivo.
+
+| HTML (`src/html/`) | CSS (`src/estilos/`) |
+|---|---|
+| `00_inicio_documento.html`: cabeçalho da página e marcador `{{ESTILOS}}` | `01_base.css`, `02_cores.css`: base e paleta de cores |
+| `01_menu.html`, `02_recordes.html`, `03_opcoes.html` | `03_janelas_sobrepostas.css`, `04_menu.css` |
+| `04_cabecalho.html`, `05_painel_do_dia.html` | `05_cabecalho.css`, `06_painel_do_dia.css` |
+| `06_fila.html`, `07_barra_de_informacoes.html` | `07_fila.css`, `08_barra_de_informacoes.css` |
+| `08_tela_do_caso.html`, `09_barra_de_acoes.html` | `09_tela_do_caso.css`, `10_barra_de_acoes.css` |
+| `10_legado.html`: elementos antigos mantidos ocultos para compatibilidade | — |
+| `11_tutorial.html`, `12_manual_do_abrigo.html`, `13_fim_do_dia.html`, `14_cenas_da_historia.html` | `13_historia_caderno_v16.css`, `14_balcao_v17.css`, `15_guia_v20.css` |
+| `15_janelas_de_decisao.html`: melhorias, eventos e consequências | `12_extras.css` |
+| `16_relatorio_final.html` | `11_relatorio_final.css` |
+| `17_pausa_atalhos_confirmacao.html` | `16_correcoes_v20_4.css` |
+| `18_scripts_e_fim_documento.html`: roteiros do jogo, carregador de idioma e barra de ações no celular | `17_acoes_no_celular.css` |
 
 ## Organização de `src/jogo/`
 

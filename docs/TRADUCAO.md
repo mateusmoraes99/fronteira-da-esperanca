@@ -29,7 +29,7 @@ Assim as regras são sempre idênticas nos dois idiomas: só mudam os textos.
 | `textos.json` | `"texto em português": "texto en español"` | Strings do código |
 | `templates.json` | `"template": [["trecho pt", "trecho es"], ...]` | Template literals com `${...}` |
 | `extras.json` | `"texto": "texto"` | Strings curtas que o detector não reconhece como texto (rótulos em maiúsculas, trechos com `px` etc.) |
-| `interface.json` | `"texto": "texto"` | Textos fixos do HTML (`src/index.template.html`) |
+| `interface.json` | `"texto": "texto"` | Textos fixos do HTML (partes de `src/html/`) |
 
 ## Como traduzir um texto novo
 

@@ -1,0 +1,23 @@
+<!-- MENU -->
+<div id="tela-menu">
+  <div class="menu-wrap">
+    <div class="menu-logo-box">
+      <img src="{{asset:logo.png}}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;">
+      <div class="menu-logo-text">
+        <div class="menu-logo-title">FRONTEIRA DA ESPERANÇA</div>
+        <div class="menu-logo-sub">Gestão Humanitária em Roraima</div>
+      </div>
+    </div>
+    <div class="menu-sep"></div>
+    <div class="menu-tagline">Seu primeiro dia como técnico(a) de acolhimento em Boa Vista, RR.<br>Acolha, oriente, confira documentos e denuncie quem explora.</div>
+    <div class="menu-btns">
+      <button class="menu-btn m-jogar" onclick="menuJogar()"><span class="bi">▶</span><span class="bl">Novo Jogo</span><span class="ba">→</span></button>
+      <button class="menu-btn m-cont" id="btn-continuar" onclick="menuContinuar()" disabled><span class="bi">⏸</span><span class="bl">Continuar</span><span class="ba" id="continuar-info">Sem save</span></button>
+      <button class="menu-btn m-rec" onclick="menuRecords()"><span class="bi">🏆</span><span class="bl">Recordes</span><span class="ba">→</span></button>
+      <button class="menu-btn m-opt" onclick="menuOpcoes()"><span class="bi">⚙️</span><span class="bl">Opções</span><span class="ba">→</span></button>
+    </div>
+    <div class="lang-sw"><button data-l="pt" onclick="setLang('pt')">🇧🇷 Português</button><button data-l="es" onclick="setLang('es')">🇪🇸 Español</button></div>
+    <div class="menu-ver">v21.0 · Mateus Moraes de Moura · 2019027100 · UFRR 2025</div>
+  </div>
+</div>
+

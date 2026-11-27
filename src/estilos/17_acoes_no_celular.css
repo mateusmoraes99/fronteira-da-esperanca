@@ -1,0 +1,6 @@
+/* ═══ Barra de ações no celular: some ao rolar para baixo e volta ao rolar para cima ═══ */
+@media(max-width:900px){
+  #acoes{position:fixed;left:0;right:0;bottom:0;z-index:300;transition:transform .25s ease;will-change:transform;}
+  #acoes.oculta{transform:translateY(110%);}
+  #tela-caso{padding-bottom:var(--acoes-h,90px);}
+}

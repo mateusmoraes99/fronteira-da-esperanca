@@ -11,8 +11,10 @@
  *    redefinem funções das anteriores.
  * 2. Gera o roteiro em espanhol (build/jogo.es.js) a partir do roteiro em
  *    português, usando i18n/traduzir.js.
- * 3. Lê o modelo src/index.template.html e preenche os marcadores:
- *      {{ESTILOS}}       → folha de estilos (src/estilos/estilos.css)
+ * 3. Monta a página juntando as partes de src/html/ (na ordem de
+ *    src/html/ordem.json) e preenche os marcadores:
+ *      {{ESTILOS}}       → folha de estilos (partes de src/estilos/, na ordem de
+ *                          src/estilos/ordem.json)
  *      {{JOGO_PT}}       → código do jogo em português (build/jogo.pt.js)
  *      {{JOGO_ES}}       → código do jogo em espanhol  (build/jogo.es.js)
  *      {{INTERFACE_ES}}  → dicionário dos textos fixos da página (i18n/es/interface.json)
@@ -55,10 +57,14 @@ for (const [nome, cod] of [['português', pt], ['espanhol', es]])
 const interfaceEs = JSON.stringify(JSON.parse(ler(path.join(RAIZ, 'i18n', 'es', 'interface.json'))));
 const mime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml' };
 
-let html = ler(path.join(SRC, 'index.template.html'));
+// Junta os arquivos de uma pasta na ordem indicada pelo ordem.json dela.
+const juntar = pasta => JSON.parse(ler(path.join(pasta, 'ordem.json')))
+  .map(f => ler(path.join(pasta, f))).join('');
+
+let html = juntar(path.join(SRC, 'html'));
 // As substituições usam função para que caracteres como "$&" no código não sejam interpretados.
 html = html
-  .replace('{{ESTILOS}}', () => ler(path.join(SRC, 'estilos', 'estilos.css')))
+  .replace('{{ESTILOS}}', () => juntar(path.join(SRC, 'estilos')))
   .replace('{{JOGO_PT}}', () => pt)
   .replace('{{JOGO_ES}}', () => es)
   .replace('{{INTERFACE_ES}}', () => interfaceEs)

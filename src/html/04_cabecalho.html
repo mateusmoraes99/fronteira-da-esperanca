@@ -1,0 +1,18 @@
+<!-- HEADER -->
+<div id="hdr" style="display:none;">
+  <div class="hdr-brand">
+    <img src="{{asset:logo.png}}" style="width:32px;height:32px;border-radius:6px;object-fit:cover;">
+    <div><div class="hdr-name">FRONTEIRA DA ESPERANÇA</div><div class="hdr-sub">Gestão Humanitária em Roraima</div></div>
+  </div>
+  <div class="hdr-right">
+    <div class="hpill"><span class="hpill-icon">📅</span><div class="hpill-label"><span class="hpill-top">DIA</span><span class="hpill-val" id="s-dia">1 / 10</span></div></div>
+    <div class="hpill"><span class="hpill-icon">⭐</span><div class="hpill-label"><span class="hpill-top">REPUTAÇÃO</span><span class="hpill-val gold" id="s-pts">50 / 100</span></div></div>
+    <div class="hpill"><span class="hpill-icon">⚡</span><div class="hpill-label"><span class="hpill-top">PRESSÃO</span><span class="hpill-val" id="s-pressao-hdr">20 / 100</span></div></div>
+    <button id="btn-pausa" onclick="togglePausa()">⏸ Pausa</button>
+    <button class="hdr-btn" id="btn-som" onclick="toggleSom()">🔊</button>
+    <button class="hdr-btn" id="btn-manual" onclick="abrirManual()" title="Manual do Abrigo [M]">📖 Manual</button>
+    <button class="hdr-btn" id="kbd-toggle" onclick="toggleKbdHint()">⌨</button>
+    <button class="hdr-btn" onclick="voltarMenuConfirm()">☰ Menu</button>
+  </div>
+</div>
+

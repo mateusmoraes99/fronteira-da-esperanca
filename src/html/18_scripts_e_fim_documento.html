@@ -1,0 +1,48 @@
+<script type="text/plain" id="game-pt">{{JOGO_PT}}</script>
+<script type="text/plain" id="game-es">{{JOGO_ES}}</script>
+<script>
+/* v21 · seleção de idioma: carrega o roteiro do jogo em português ou espanhol */
+(function(){
+  var L='pt';try{L=localStorage.getItem('fronteira_lang')||'pt';}catch(e){}
+  if(L!=='es')L='pt';window.FE_LANG=L;
+  window.setLang=function(l){try{localStorage.setItem('fronteira_lang',l);}catch(e){}location.reload();};
+  if(L==='es'){
+    var D={{INTERFACE_ES}};
+    document.documentElement.lang='es';document.title=D['Fronteira da Esperança']||document.title;
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,list=[];
+    while((n=w.nextNode()))list.push(n);
+    list.forEach(function(t){var p=t.parentNode;if(!p||p.tagName==='SCRIPT'||p.tagName==='STYLE')return;var k=t.nodeValue.trim();if(k&&D.hasOwnProperty(k))t.nodeValue=t.nodeValue.replace(k,D[k]);});
+    document.querySelectorAll('[title],[placeholder],[aria-label],[alt]').forEach(function(e){['title','placeholder','aria-label','alt'].forEach(function(at){var v=e.getAttribute(at);if(v&&D.hasOwnProperty(v.trim()))e.setAttribute(at,D[v.trim()]);});});
+  }
+  document.querySelectorAll('.lang-sw button').forEach(function(bt){if(bt.getAttribute('data-l')===L)bt.classList.add('on');});
+  var sc=document.createElement('script');sc.text=document.getElementById('game-'+L).textContent;document.body.appendChild(sc);
+})();
+</script>
+<script>
+/* Barra de ações no celular (telas até 900px de largura).
+   A barra fica presa no rodapé. Ao rolar o atendimento para baixo ela se esconde,
+   liberando a tela para ler os documentos; ao rolar para cima ela volta.
+   Ela também aparece sempre que: a rolagem está no topo ou no fim, ou o botão
+   "Próximo Dia" é liberado (fila vazia). No computador nada muda. */
+(function(){
+  var tc=document.getElementById('tela-caso'),ac=document.getElementById('acoes'),bn=document.getElementById('btn-next');
+  if(!tc||!ac)return;
+  var mq=window.matchMedia('(max-width:900px)'),ultimo=0;
+  function mostrar(){ac.classList.remove('oculta');}
+  // Reserva no fim do conteúdo o espaço ocupado pela barra, para nada ficar escondido atrás dela.
+  function ajustarEspaco(){document.documentElement.style.setProperty('--acoes-h',(ac.offsetHeight||90)+'px');}
+  tc.addEventListener('scroll',function(){
+    var y=tc.scrollTop;
+    if(!mq.matches){mostrar();ultimo=y;return;}
+    var noFim=y+tc.clientHeight>=tc.scrollHeight-8;
+    if(y<20||noFim||(bn&&!bn.disabled))mostrar();
+    else if(y>ultimo+6)ac.classList.add('oculta');
+    else if(y<ultimo-6)mostrar();
+    ultimo=y;
+  },{passive:true});
+  if(bn&&window.MutationObserver)new MutationObserver(function(){if(!bn.disabled)mostrar();}).observe(bn,{attributes:true,attributeFilter:['disabled']});
+  if(window.ResizeObserver)new ResizeObserver(ajustarEspaco).observe(ac);
+  window.addEventListener('resize',function(){ajustarEspaco();if(!mq.matches)mostrar();});
+  ajustarEspaco();
+})();
+</script></body></html>

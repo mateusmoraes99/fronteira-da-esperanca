@@ -1,0 +1,101 @@
+/* ════════════════════════════════════════════
+   TELA 2 — CASO (Imagem 2)
+   3 colunas: 240px | 1fr | 220px
+════════════════════════════════════════════ */
+#tela-caso{flex:1;display:grid;grid-template-columns:240px 1fr 220px;overflow:hidden;}
+
+/* Col 1 — FICHA DO IMIGRANTE (fundo azul marinho como na imagem) */
+.cf{background:var(--navy);border-right:1px solid rgba(255,255,255,.07);overflow-y:auto;display:flex;flex-direction:column;}
+.cf-hdr{padding:9px 13px;border-bottom:1px solid rgba(255,255,255,.07);font-size:9px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.8px;}
+.cf-avatar-area{padding:16px;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);position:relative;}
+.cf-photo{width:100px;height:120px;border-radius:10px;border:2px solid rgba(255,255,255,.15);object-fit:cover;display:block;}
+.cf-photo-wrap{position:relative;line-height:0;}
+.cf-ven{position:absolute;bottom:-7px;left:50%;line-height:normal;transform:translateX(-50%);background:#CF142B;color:#fff;font-size:8px;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap;}
+.cf-name{font-size:15px;font-weight:800;color:#fff;margin-top:12px;text-align:center;line-height:1.2;}
+.cf-origem{font-size:10px;color:rgba(255,255,255,.4);text-align:center;margin-top:3px;}
+.cf-chips{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;justify-content:center;}
+/* chips fundo semitransparente como na imagem */
+.chip{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;}
+.chip.critico{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.35);}
+.chip.grave{background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid rgba(245,158,11,.35);}
+.chip.moderado{background:rgba(34,197,94,.2);color:#86efac;border:1px solid rgba(34,197,94,.35);}
+.chip.estavel{background:rgba(59,130,246,.2);color:#93c5fd;border:1px solid rgba(59,130,246,.35);}
+.cf-sec{padding:10px 13px;border-bottom:1px solid rgba(255,255,255,.06);}
+.cf-sec:last-child{border-bottom:none;}
+.cf-sec h4{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.7px;font-weight:700;margin-bottom:7px;}
+.cf-row{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;}
+.cf-lbl{font-size:11px;color:rgba(255,255,255,.45);}
+.cf-val{font-size:11px;color:#fff;font-weight:600;text-align:right;}
+.vuln-pill{
+  display:inline-flex;align-items:center;gap:5px;border-radius:7px;
+  padding:5px 10px;font-size:11px;font-weight:700;margin-top:3px;
+}
+.vuln-pill.critico{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.3);}
+.vuln-pill.grave{background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid rgba(245,158,11,.3);}
+.vuln-pill.moderado{background:rgba(34,197,94,.2);color:#86efac;border:1px solid rgba(34,197,94,.3);}
+.vuln-pill.estavel{background:rgba(59,130,246,.2);color:#93c5fd;border:1px solid rgba(59,130,246,.3);}
+.urgente-box{margin:8px 13px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:7px;padding:7px 10px;font-size:11px;font-weight:700;color:#fca5a5;display:flex;align-items:center;gap:5px;}
+.dica-azul{background:rgba(59,130,246,.15);border-left:3px solid rgba(59,130,246,.6);padding:8px 10px;font-size:10px;color:#93c5fd;line-height:1.6;}
+.cf-footer-note{padding:8px 13px;font-size:9px;color:rgba(255,255,255,.3);line-height:1.5;border-top:1px solid rgba(255,255,255,.06);}
+
+/* Col 2 — HISTÓRIA DO CASO (fundo branco) */
+.ch{background:#fff;overflow-y:auto;border-right:1px solid var(--border);}
+.ch-sec{padding:14px 16px;border-bottom:1px solid var(--border);}
+.ch-sec:last-child{border-bottom:none;}
+.ch-sec h3{font-size:9px;color:var(--txt-muted);text-transform:uppercase;letter-spacing:.8px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.ch-sec h3::before{font-size:13px;}
+.ch-sec.historia h3::before{content:'💬';}
+.ch-sec.lei h3::before{content:'⚖️';}
+.ch-sec.dilema h3::before{content:'❗';}
+/* Citação com aspas grandes como na imagem */
+.ch-quote-wrap{position:relative;padding-left:18px;}
+.ch-quote-mark{position:absolute;left:0;top:-4px;font-size:32px;color:#cbd5e1;line-height:1;font-family:Georgia,serif;}
+.ch-quote-text{font-size:13px;line-height:1.78;color:var(--txt-muted);font-style:italic;}
+.lei-box{font-size:11px;line-height:1.72;color:#1e40af;background:#eff6ff;padding:11px 13px;border-radius:9px;border:1px solid #bfdbfe;}
+.dil-box{font-size:11px;line-height:1.72;color:#92400e;background:#fffbeb;padding:11px 13px;border-radius:9px;border:1px solid #fde68a;}
+
+/* Col 3 — SUA DECISÃO + DIÁRIO */
+.cd{background:var(--bg-sidebar);border-left:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;}
+.cd-hdr{padding:9px 13px;border-bottom:1px solid var(--border);font-size:9px;font-weight:700;color:var(--txt-muted);text-transform:uppercase;letter-spacing:.8px;}
+.cd-body{padding:9px 11px;display:flex;flex-direction:column;gap:7px;}
+/* Cards de decisão — fiel Imagem 2 */
+.dec-opt{border-radius:11px;padding:12px;border:1.5px solid;cursor:default;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.dec-opt.acolher{border-color:#bbf7d0;background:#f0fdf4;}
+.dec-opt.assistencia{border-color:#bfdbfe;background:#eff6ff;}
+.dec-opt.encaminhar{border-color:var(--border2);background:#fff;}
+.dec-opt-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.dec-opt-icon-wrap{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.dec-opt.acolher .dec-opt-icon-wrap{background:#dcfce7;}
+.dec-opt.assistencia .dec-opt-icon-wrap{background:#dbeafe;}
+.dec-opt.encaminhar .dec-opt-icon-wrap{background:#f1f5f9;}
+.dec-opt-title{font-size:13px;font-weight:800;color:var(--txt-dark);}
+.dec-opt-desc{font-size:10px;color:var(--txt-muted);line-height:1.5;margin-bottom:8px;}
+.dec-impacts{display:flex;flex-direction:column;gap:3px;background:rgba(0,0,0,.03);border-radius:7px;padding:7px 9px;}
+.dec-impact{display:flex;justify-content:space-between;font-size:10px;}
+.dec-impact .lbl{color:var(--txt-muted);font-weight:500;}
+.dec-impact .pos{color:var(--green);font-weight:700;}
+.dec-impact .neg{color:var(--red);font-weight:700;}
+.dec-impact .neu{color:var(--txt-light);}
+/* Botão VER FILA no rodapé da coluna direita */
+.cd-ver-fila{
+  margin:8px 11px;padding:10px 13px;background:var(--blue);color:#fff;
+  border:none;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;
+  font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:filter .13s;
+}
+.cd-ver-fila:hover{filter:brightness(1.1);}
+/* Diário */
+#diario{border-top:1px solid var(--border);display:flex;flex-direction:column;min-height:80px;overflow:hidden;flex:1;}
+#diario-header{background:#f1f5f9;color:var(--txt-muted);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;padding:6px 13px;border-bottom:1px solid var(--border);flex-shrink:0;}
+#diario-list{flex:1;overflow-y:auto;padding:5px;}
+.di-item{background:#fff;border-radius:6px;padding:6px 9px;margin-bottom:4px;border:1px solid var(--border);border-left-width:3px;font-size:11px;animation:slideIn .22s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateX(12px);}to{opacity:1;transform:translateX(0);}}
+.di-item.acolher{border-left-color:#22c55e;} .di-item.estabilizar{border-left-color:#f59e0b;}
+.di-item.encaminhar{border-left-color:#94a3b8;} .di-item.perdido{border-left-color:#ef4444;}
+.di-nome{font-weight:700;color:var(--txt-dark);font-size:11px;}
+.di-acao{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
+.di-item.acolher .di-acao{color:#16a34a;} .di-item.estabilizar .di-acao{color:#d97706;}
+.di-item.encaminhar .di-acao{color:#64748b;} .di-item.perdido .di-acao{color:#dc2626;}
+.di-pts{font-size:10px;color:#d97706;font-weight:700;}
+.di-empty{font-size:11px;color:var(--txt-light);text-align:center;padding:14px 8px;line-height:1.7;}
+

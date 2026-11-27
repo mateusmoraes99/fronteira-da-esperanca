@@ -1,0 +1,38 @@
+/* ════════════════════════════════════════════
+   CORES — extraídas pixel a pixel das imagens
+════════════════════════════════════════════ */
+:root{
+  /* Azul-marinho do header/sidebar */
+  --navy:#1a2744;
+  --navy2:#1e2f52;
+  --navy3:#243460;
+
+  /* Fundo das telas de caso/relatório */
+  --bg-light:#f0f4f8;
+  --bg-white:#ffffff;
+  --bg-card:#ffffff;
+  --bg-sidebar:#f8fafc;
+
+  /* Bordas */
+  --border:#e2e8f0;
+  --border2:#cbd5e1;
+
+  /* Texto */
+  --txt-dark:#0f172a;
+  --txt-main:#1e293b;
+  --txt-muted:#64748b;
+  --txt-light:#94a3b8;
+  --muted:#64748b;
+
+  /* Cores de acento */
+  --green:#16a34a;    --green-light:#dcfce7;  --green-mid:#22c55e;
+  --blue:#2563eb;     --blue-light:#dbeafe;   --blue-mid:#3b82f6;
+  --amber:#d97706;    --amber-light:#fef3c7;  --amber-mid:#f59e0b;
+  --red:#dc2626;      --red-light:#fee2e2;    --red-mid:#ef4444;
+  --purple:#7c3aed;   --purple-light:#ede9fe;
+
+  /* Pills do header */
+  --pill-bg:rgba(255,255,255,.12);
+  --pill-border:rgba(255,255,255,.2);
+}
+

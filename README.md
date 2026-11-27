@@ -89,8 +89,11 @@ fronteira-da-esperanca/
 │   │   ├── historia/        ← motor de cenas e roteiro dos 10 dias
 │   │   ├── visual/          ← retratos em SVG gerados por código
 │   │   └── salvamento/      ← partida salva e recordes (LocalStorage)
-│   ├── estilos/estilos.css  ← aparência da página (CSS)
-│   ├── index.template.html  ← estrutura HTML da página, com marcadores para o build
+│   ├── html/                ← estrutura da página, separada por tela (menu, painel,
+│   │                           caso, barra de ações, manual, relatório final...)
+│   │   └── ordem.json       ← ordem em que o build junta as partes
+│   ├── estilos/             ← aparência (CSS), separada pelas mesmas telas
+│   │   └── ordem.json       ← ordem em que o build junta as folhas de estilo
 │   └── assets/              ← logotipo e imagem do abrigo
 ├── i18n/
 │   ├── traduzir.js          ← gera a versão em espanhol a partir do código em português
@@ -114,7 +117,7 @@ npm run build        # gera index.html e build/fronteira-da-esperanca-itchio.zip
 
 O fluxo de trabalho é:
 
-1. Editar o jogo nos arquivos de `src/jogo/` (lógica e textos em português), em `src/estilos/estilos.css` (aparência) ou em `src/index.template.html` (estrutura da página). Um arquivo novo precisa ser acrescentado em `src/jogo/ordem.json`.
+1. Editar o jogo nos arquivos de `src/jogo/` (lógica e textos em português), nos arquivos de `src/estilos/` (aparência) ou nos de `src/html/` (estrutura da página). Um arquivo novo precisa ser acrescentado no `ordem.json` da pasta dele.
 2. Se algum texto novo aparecer na tela, acrescentar a tradução em `i18n/es/` (veja [docs/TRADUCAO.md](docs/TRADUCAO.md)).
 3. Rodar `npm run build` e abrir o `index.html` para conferir.
 4. Rodar os testes (`npm test`).

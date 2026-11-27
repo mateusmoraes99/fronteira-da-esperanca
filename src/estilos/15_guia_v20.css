@@ -1,0 +1,30 @@
+/* ═══ v20 · clareza ═══ */
+.guia-bub{margin:10px 14px 0;padding:11px 14px;border-radius:10px;background:#1e3a8a;color:#fff;font-size:13px;line-height:1.55;position:relative;box-shadow:0 3px 10px rgba(30,58,138,.35);animation:gbIn .3s ease;}
+.guia-bub kbd{background:rgba(255,255,255,.2);border-radius:3px;padding:0 5px;font-family:inherit;font-size:11px;}
+.guia-bub .gb-tag{position:absolute;top:-8px;right:12px;background:#f59e0b;color:#422006;font-size:9px;font-weight:800;letter-spacing:.8px;padding:2px 8px;border-radius:99px;}
+@keyframes gbIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+.lacre.pulsa{animation:lacPulse 1.2s infinite;}
+@keyframes lacPulse{0%,100%{box-shadow:inset 0 0 0 3px rgba(251,191,36,.0);}50%{box-shadow:inset 0 0 0 4px rgba(251,191,36,.95);}}
+.stamps.dim{opacity:.4;}
+.stamps.guia-st .stamp{animation:stPulse 1.4s infinite;}
+@keyframes stPulse{0%,100%{box-shadow:0 2px 0 rgba(0,0,0,.13);}50%{box-shadow:0 0 0 3px rgba(37,99,235,.45);}}
+.stamp.compacto{padding:3px 10px;opacity:.72;}
+.stamp.compacto .st-ic{font-size:15px;}
+.stamp.compacto .st-s{display:none;}
+.stamp.compacto:hover{opacity:1;}
+.stamp.compacto:hover .st-s{display:block;}
+.stamp.destaque{animation:stPulse 1.1s infinite;}
+.decl-cnt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 8px;padding:6px 10px;border-radius:6px;background:#f1f5f9;font-size:11.5px;color:#334155;}
+.decl-cnt.tem{background:#fef2f2;color:#7f1d1d;}
+.decl-cnt .dc-ok{margin-left:auto;font-weight:700;color:#166534;}
+.decl-cnt .dc-btn{margin-left:auto;border:1px solid #94a3b8;background:#fff;border-radius:99px;padding:3px 11px;font-size:11px;font-weight:700;color:#334155;cursor:pointer;font-family:inherit;}
+.decl-cnt .dc-btn:hover{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;}
+.resumo1{margin-top:9px;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:700;text-align:left;line-height:1.45;}
+.resumo1.ok{background:#dcfce7;color:#166534;}.resumo1.mid{background:#fef3c7;color:#92400e;}.resumo1.err{background:#fee2e2;color:#991b1b;}
+.gab-det{margin-top:6px;text-align:left;}
+.gab-det summary{cursor:pointer;font-size:11px;font-weight:700;color:#1d4ed8;padding:3px 2px;}
+.gab-det .gab{margin-top:4px;}
+
+.dl-img-grad{background:linear-gradient(to bottom,rgba(15,23,42,.78) 0%,rgba(15,23,42,.25) 32%,rgba(15,23,42,0) 52%)!important;}
+.dl-img-label{top:0;bottom:auto!important;}
+

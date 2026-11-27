@@ -1,0 +1,20 @@
+<!-- OPÇÕES -->
+<div class="ov off" id="ov-opcoes">
+  <div class="modal" style="max-width:390px;text-align:left;"><h2>⚙️ Opções</h2>
+    <div class="opt-section"><div class="opt-sec-title">Jogabilidade</div>
+      <div class="opt-row"><div><div class="opt-lbl">Dificuldade</div><div class="opt-desc-txt">Afeta custo e velocidade dos timers</div></div><select class="opt-select" id="opt-dificuldade" onchange="salvarOpcoes()"><option value="facil">Fácil</option><option value="normal" selected>Normal</option><option value="dificil">Difícil</option></select></div>
+      <div class="opt-row"><div><div class="opt-lbl">Timer críticos</div><div class="opt-desc-txt">Contagem regressiva nos casos críticos</div></div><button class="opt-toggle on" id="opt-timer" onclick="toggleOpt('opt-timer')"></button></div>
+      <div class="opt-row"><div><div class="opt-lbl">Mostrar legislação</div><div class="opt-desc-txt">Exibe artigos de lei nos casos</div></div><button class="opt-toggle on" id="opt-leis" onclick="toggleOpt('opt-leis')"></button></div>
+    </div>
+    <div class="opt-section"><div class="opt-sec-title">Interface e Som</div>
+      <div class="opt-row"><div><div class="opt-lbl">Som</div><div class="opt-desc-txt">Efeitos sonoros das decisões</div></div><button class="opt-toggle on" id="opt-som-cfg" onclick="toggleOptSom()"></button></div>
+      <div class="opt-row"><div><div class="opt-lbl">Animações</div><div class="opt-desc-txt">Flash e efeitos visuais</div></div><button class="opt-toggle on" id="opt-anim" onclick="toggleOpt('opt-anim')"></button></div>
+      <div class="opt-row"><div><div class="opt-lbl">Consequências</div><div class="opt-desc-txt">Mostrar resultado após cada decisão</div></div><button class="opt-toggle on" id="opt-conseq" onclick="toggleOpt('opt-conseq')"></button></div>
+    </div>
+    <div class="opt-section"><div class="opt-sec-title">Dados</div>
+      <div class="opt-row"><div><div class="opt-lbl">Apagar save</div></div><button class="mbtn mbtn-danger" style="padding:5px 11px;font-size:11px;" onclick="apagarSave()">Apagar</button></div>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><button class="mbtn" onclick="fecharOv('ov-opcoes')">Fechar</button></div>
+  </div>
+</div>
+

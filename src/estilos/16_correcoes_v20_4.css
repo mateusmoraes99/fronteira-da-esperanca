@@ -1,0 +1,37 @@
+/* ════════════════════════════════════════════
+   v20.4 · correções apontadas pela avaliação técnica
+   TF06/TF15: janelas de Opções e Recordes abriam atrás do menu inicial
+   TC05: layout em telas de celular
+════════════════════════════════════════════ */
+#ov-opcoes,#ov-records{z-index:1100;}
+@media(max-width:900px){
+  #tela-dash{grid-template-columns:1fr;overflow-y:auto;}
+  #tela-dash .dl,#tela-dash .dr{overflow:visible;}
+  #tela-caso .cf,#tela-caso .ch,#tela-caso .cd{overflow:visible;}
+  #hdr{height:auto;flex-wrap:wrap;row-gap:6px;column-gap:10px;padding:7px 12px;}
+  #hdr .hdr-sub{display:none;}
+  #hdr .hpill{height:auto;padding:3px 9px;}
+  #hdr .hpill-val,#hdr .hdr-btn,#btn-pausa{white-space:nowrap;}
+  #hdr .hdr-btn,#btn-pausa{padding:4px 8px;}
+  #hdr .hdr-right{flex-wrap:wrap;gap:4px;}
+  #kbd-toggle{display:none;}
+}
+@media(max-width:600px){
+  #hdr{height:auto;flex-wrap:wrap;row-gap:6px;padding:7px 10px;}
+  #hdr .hdr-sub{display:none;}
+  #hdr .hdr-name{font-size:12px;white-space:nowrap;}
+  #hdr .hdr-right{width:100%;flex-wrap:wrap;gap:4px;justify-content:flex-start;}
+  #hdr .hpill{padding:3px 8px;height:auto;gap:4px;}
+  #hdr .hpill-top{font-size:7px;}
+  #hdr .hpill-val{font-size:11px;}
+  #hdr .hdr-btn,#btn-pausa{padding:4px 8px;}
+  #kbd-toggle{display:none;}
+  #fila-strip,#info-strip{padding-left:10px;padding-right:10px;}
+  #info-strip{flex-wrap:wrap;row-gap:4px;}
+  #tela-caso .cf-avatar-area{flex-direction:row;gap:12px;padding:10px 12px;align-items:center;}
+  #tela-caso .cf-photo{width:64px;height:76px;}
+  #tela-caso .cf-sec{padding:8px 12px;}
+}
+.lang-sw{display:flex;gap:8px;justify-content:center;margin:14px 0 6px;}
+.lang-sw button{font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#e2e8f0;cursor:pointer;}
+.lang-sw button.on{background:#2563eb;border-color:#2563eb;color:#fff;}
