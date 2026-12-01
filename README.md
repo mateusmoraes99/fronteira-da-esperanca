@@ -171,3 +171,19 @@ Os casos do jogo são fictícios, inspirados em situações relatadas na literat
 **Mateus Moraes de Moura**: desenvolvimento e TCC  
 **Prof. Dr. Luciano Ferreira Silva**: orientação  
 Departamento de Ciência da Computação (DCC), Universidade Federal de Roraima (UFRR), 2026
+
+## Versão avaliada
+
+A versão usada na avaliação com o público do TCC é a publicada no itch.io e está marcada neste repositório como **`v1.0-avaliacao`** (16/11/2026). As alterações posteriores trazem pequenas correções de texto e de tela e a reorganização do código em pastas; elas não estavam no itch.io durante a coleta de dados.
+
+## Licença
+
+O código deste repositório está sob a licença [MIT](LICENSE). Recursos utilizados:
+
+| Recurso | Licença |
+|---|---|
+| Fonte Inter (Google Fonts) | SIL Open Font License 1.1 |
+| Retratos e documentos | Gerados pelo próprio código (SVG), sem imagens de terceiros |
+| Sons | Gerados pelo próprio código (Web Audio API), sem arquivos de áudio |
+| acorn (geração da versão em espanhol, só no desenvolvimento) | MIT |
+| Playwright (testes, só no desenvolvimento) | Apache 2.0 |
